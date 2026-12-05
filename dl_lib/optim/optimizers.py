@@ -20,3 +20,17 @@ class SGD(Optimizer):
                 if param.grad is not None:
                     velocity.mul_(self.momentum).add_(param.grad)
                     param.sub_(self.lr * velocity)
+
+
+class AdaGrad(Optimizer):
+    def __init__(self, params: list[torch.Tensor], lr: float, eps: float = 1e-10):
+        super().__init__(params, lr)
+        self.eps = eps
+        self.accumulators = [torch.zeros_like(param) for param in self.params]
+
+    def step(self) -> None:
+        with torch.no_grad():
+            for param, accumulator in zip(self.params, self.accumulators):
+                if param.grad is not None:
+                    accumulator.add_(param.grad**2)
+                    param.sub_(self.lr * param.grad / (accumulator.sqrt() + self.eps))
