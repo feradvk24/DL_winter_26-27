@@ -41,27 +41,27 @@ class TestInit(unittest.TestCase):
         self.assertEqual(optimizer.lr, expected_lr)
 
 
-# class TestZeroGrad(unittest.TestCase):
-#     def test_when_parameter_has_a_gradient_then_zeroes_it_in_place(self):
-#         # Arrange
-#         p = torch.tensor([1.0, 2.0], requires_grad=True)
-#         p.grad = torch.tensor([3.0, 4.0])
-#         optimizer = _Zero([p], lr=0.1)
-#         expected = torch.zeros_like(p)
+class TestZeroGrad(unittest.TestCase):
+    def test_when_parameter_has_a_gradient_then_zeroes_it_in_place(self):
+        # Arrange
+        p = torch.tensor([1.0, 2.0], requires_grad=True)
+        p.grad = torch.tensor([3.0, 4.0])
+        optimizer = _Zero([p], lr=0.1)
+        expected = torch.zeros_like(p)
 
-#         # Act
-#         optimizer.zero_grad()
+        # Act
+        optimizer.zero_grad()
 
-#         # Assert
-#         self.assertTrue(torch.equal(p.grad, expected))
+        # Assert
+        self.assertTrue(torch.equal(p.grad, expected))
 
-#     def test_when_parameter_has_no_gradient_then_leaves_it_as_none(self):
-#         # Arrange
-#         p = torch.tensor([1.0, 2.0], requires_grad=True)
-#         optimizer = _Zero([p], lr=0.1)
+    def test_when_parameter_has_no_gradient_then_leaves_it_as_none(self):
+        # Arrange
+        p = torch.tensor([1.0, 2.0], requires_grad=True)
+        optimizer = _Zero([p], lr=0.1)
 
-#         # Act
-#         optimizer.zero_grad()
+        # Act
+        optimizer.zero_grad()
 
-#         # Assert
-#         self.assertIsNone(p.grad)
+        # Assert
+        self.assertIsNone(p.grad)
