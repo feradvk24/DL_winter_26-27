@@ -1,44 +1,44 @@
-# import unittest
+import unittest
 
-# import torch
+import torch
 
-# from dl_lib.optim.optimizer import Optimizer
-
-
-# class _Zero(Optimizer):
-#     """Minimal concrete `Optimizer` that never updates a parameter, used only to test the ABC."""
-
-#     def step(self) -> None:
-#         pass
+from dl_lib.optim.optimizer import Optimizer
 
 
-# class TestInit(unittest.TestCase):
-#     def test_when_constructed_then_stores_the_given_parameters_and_learning_rate(self):
-#         # Arrange
-#         p = torch.tensor([1.0, 2.0], requires_grad=True)
-#         expected_params = [p]
-#         expected_lr = 0.1
+class _Zero(Optimizer):
+    """Minimal concrete `Optimizer` that never updates a parameter, used only to test the ABC."""
 
-#         # Act
-#         optimizer = _Zero([p], lr=0.1)
+    def step(self) -> None:
+        pass
 
-#         # Assert
-#         self.assertEqual(optimizer.params, expected_params)
-#         self.assertEqual(optimizer.lr, expected_lr)
 
-#     def test_when_constructed_with_multiple_parameters_then_stores_them_in_order(self):
-#         # Arrange
-#         p1 = torch.tensor([1.0])
-#         p2 = torch.tensor([2.0])
-#         expected_params = [p1, p2]
-#         expected_lr = 0.5
+class TestInit(unittest.TestCase):
+    def test_when_constructed_then_stores_the_given_parameters_and_learning_rate(self):
+        # Arrange
+        p = torch.tensor([1.0, 2.0], requires_grad=True)
+        expected_params = [p]
+        expected_lr = 0.1
 
-#         # Act
-#         optimizer = _Zero([p1, p2], lr=0.5)
+        # Act
+        optimizer = _Zero([p], lr=0.1)
 
-#         # Assert
-#         self.assertEqual(optimizer.params, expected_params)
-#         self.assertEqual(optimizer.lr, expected_lr)
+        # Assert
+        self.assertEqual(optimizer.params, expected_params)
+        self.assertEqual(optimizer.lr, expected_lr)
+
+    def test_when_constructed_with_multiple_parameters_then_stores_them_in_order(self):
+        # Arrange
+        p1 = torch.tensor([1.0])
+        p2 = torch.tensor([2.0])
+        expected_params = [p1, p2]
+        expected_lr = 0.5
+
+        # Act
+        optimizer = _Zero([p1, p2], lr=0.5)
+
+        # Assert
+        self.assertEqual(optimizer.params, expected_params)
+        self.assertEqual(optimizer.lr, expected_lr)
 
 
 # class TestZeroGrad(unittest.TestCase):
