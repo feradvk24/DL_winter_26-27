@@ -23,10 +23,17 @@ def main() -> int:
 
     print(f"Plain SGD final x: {x.item():.4f}, f(x) = {f(x).item():.4f}")
 
-    curve_x = torch.linspace(-3, 3, 500)
+    curve_x = torch.linspace(-3, 2.5, 500)
     trajectory_x = torch.tensor(trajectory)
-    plt.plot(curve_x, f(curve_x))
-    plt.plot(trajectory_x, f(trajectory_x), "o-")
+    plt.figure(figsize=(8, 6))
+    plt.plot(curve_x, f(curve_x), color="gray", label="f(x) = x^4 + x^3 - 5x^2")
+    plt.plot(trajectory_x, f(trajectory_x), "o-", color="tab:blue", markersize=4,
+             label="SGD (momentum=0.0)")
+    plt.title("Plain SGD trajectory trapped in a local minimum")
+    plt.xlabel("x")
+    plt.ylabel("f(x)")
+    plt.legend()
+    plt.tight_layout()
     plt.show()
 
     return 0
