@@ -78,7 +78,7 @@ class Adam(Optimizer):
         self.t = 0
 
 
-    def step(self):
+    def step(self) -> None:
         self.t += 1
 
         with torch.no_grad():
@@ -87,7 +87,7 @@ class Adam(Optimizer):
                     grad = param.grad
 
                     if self.weight_decay != 0:
-                        grad += self.weight_decay * param
+                        grad = grad + self.weight_decay * param
 
                     m.mul_(self.beta1).add_((1 - self.beta1) * grad)
                     v.mul_(self.beta2).add_((1 - self.beta2) * grad**2)
