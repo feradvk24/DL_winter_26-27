@@ -105,10 +105,7 @@ class AdamW(Adam):
         with torch.no_grad():
             for param, m, v in zip(self.params, self.m, self.v):
                 if param.grad is not None:
-                    grad = param.grad + self.weight_decay * param
-
-                    if self.weight_decay != 0:
-                        grad = grad + self.weight_decay * param
+                    grad = param.grad
 
                     m.mul_(self.beta1).add_((1 - self.beta1) * grad)
                     v.mul_(self.beta2).add_((1 - self.beta2) * grad**2)
