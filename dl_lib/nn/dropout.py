@@ -5,7 +5,7 @@ from dl_lib.nn.module import Module
 
 class Dropout(Module):
     def __init__(self, p: float = 0.5):
-        if not 0.0 < p < 1:
+        if not 0.0 <= p <= 1.0:
             raise ValueError("Probability must be between 0 and 1")
         
         self.p = p
@@ -15,7 +15,7 @@ class Dropout(Module):
             return x
 
         if self.p == 1.0:
-            return torch.zeros_like(x)
+            return x * 0.0
 
         random_values = torch.rand_like(x)
 
