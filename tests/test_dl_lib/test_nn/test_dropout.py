@@ -1,52 +1,52 @@
-# import unittest
+import unittest
 
-# import torch
+import torch
 
-# from dl_lib.nn import module
-# from dl_lib.nn.dropout import Dropout
+from dl_lib.nn import module
+from dl_lib.nn.dropout import Dropout
 
 
-# class TestInit(unittest.TestCase):
-#     def test_when_constructed_without_p_then_defaults_to_one_half(self):
-#         # Arrange
-#         expected = 0.5
-#         expected_class = module.Module
+class TestInit(unittest.TestCase):
+    def test_when_constructed_without_p_then_defaults_to_one_half(self):
+        # Arrange
+        expected = 0.5
+        expected_class = module.Module
 
-#         # Act
-#         dropout = Dropout()
-#         actual_p = dropout.p
-#         actual_training = dropout.training
+        # Act
+        dropout = Dropout()
+        actual_p = dropout.p
+        actual_training = dropout.training
 
-#         # Assert
-#         self.assertEqual(actual_p, expected)
-#         self.assertIsInstance(dropout, expected_class)
-#         self.assertTrue(actual_training)
+        # Assert
+        self.assertEqual(actual_p, expected)
+        self.assertIsInstance(dropout, expected_class)
+        self.assertTrue(actual_training)
 
-#     def test_when_p_given_then_stores_it(self):
-#         # Arrange
-#         expected = 0.3
+    def test_when_p_given_then_stores_it(self):
+        # Arrange
+        expected = 0.3
 
-#         # Act
-#         actual = Dropout(p=0.3).p
+        # Act
+        actual = Dropout(p=0.3).p
 
-#         # Assert
-#         self.assertEqual(actual, expected)
+        # Assert
+        self.assertEqual(actual, expected)
 
-#     def test_when_p_is_negative_then_raises_value_error(self):
-#         # Arrange
-#         p = -0.1
+    def test_when_p_is_negative_then_raises_value_error(self):
+        # Arrange
+        p = -0.1
 
-#         # Act / Assert
-#         with self.assertRaises(ValueError):
-#             Dropout(p=p)
+        # Act / Assert
+        with self.assertRaises(ValueError):
+            Dropout(p=p)
 
-#     def test_when_p_is_positive_then_raises_value_error(self):
-#         # Arrange
-#         p = 1.1
+    def test_when_p_is_positive_then_raises_value_error(self):
+        # Arrange
+        p = 1.1
 
-#         # Act / Assert
-#         with self.assertRaises(ValueError):
-#             Dropout(p=p)
+        # Act / Assert
+        with self.assertRaises(ValueError):
+            Dropout(p=p)
 
 
 # class TestForward(unittest.TestCase):
