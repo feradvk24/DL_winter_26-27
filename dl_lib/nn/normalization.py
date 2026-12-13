@@ -37,3 +37,20 @@ class BatchNorm1d(Module):
 
     def parameters(self) -> list:
         return [self.gamma, self.beta]
+
+
+class LayerNorm(Module):
+    def __init__(self, normalized_shape: int, eps: float=1e-5):
+        self.gamma = torch.ones(normalized_shape, requires_grad=True)
+        self.beta = torch.zeros(normalized_shape, requires_grad=True)
+        self.eps = eps
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        mean = x.mean(dim=-1, keepdim=True)
+        variance = x.var(dim=-1, unbiased=False, keepdim=True)
+        normalized = (x - mean) / torch.sqrt(variance + self.eps)
+
+        return self.gamma * normalized + self.beta
+
+    def parameters(self) -> list:
+        return [self.gamma, self.beta]
