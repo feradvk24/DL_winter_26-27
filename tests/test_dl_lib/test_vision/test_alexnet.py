@@ -2,51 +2,51 @@
 # Uncomment the lines below (strip the leading '# ') to re-enable it and drive
 # your reconstruction RED -> GREEN. The reference implementation lives under
 # solutions/dl_lib/<topic>/. Original content follows, one '# ' prefix deep:
-# import unittest
-#
-# import torch
-#
-# from dl_lib.vision.alexnet import AlexNet
-#
-#
-# class TestInit(unittest.TestCase):
-#     def test_when_constructed_with_three_input_channels_then_features_output_is_256_channels(
-#         self,
-#     ):
-#         # Arrange
-#         model = AlexNet(in_channels=3)
-#         x = torch.randn(2, 3, 64, 64)
-#         expected = torch.Size([2, 256, 1, 1])
-#
-#         # Act
-#         actual = model.features(x).shape
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#     def test_when_constructed_with_one_input_channel_then_only_the_first_conv_layer_changes(
-#         self,
-#     ):
-#         # Arrange
-#         model = AlexNet(in_channels=1)
-#         x = torch.randn(2, 1, 64, 64)
-#         expected = torch.Size([2, 256, 1, 1])
-#
-#         # Act
-#         actual = model.features(x).shape
-#
-#         # Assert
-#         self.assertEqual(actual, expected)
-#
-#     def test_when_constructed_then_defaults_to_training_mode(self):
-#         # Arrange
-#         model = AlexNet()
-#
-#         # Act
-#         actual = model.training
-#
-#         # Assert
-#         self.assertTrue(actual)
+import unittest
+
+import torch
+
+from dl_lib.vision.alexnet import AlexNet
+
+
+class TestInit(unittest.TestCase):
+    def test_when_constructed_with_three_input_channels_then_features_output_is_256_channels(
+        self,
+    ):
+        # Arrange
+        model = AlexNet(in_channels=3)
+        x = torch.randn(2, 3, 64, 64)
+        expected = torch.Size([2, 256, 1, 1])
+
+        # Act
+        actual = model.features(x).shape
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+    def test_when_constructed_with_one_input_channel_then_only_the_first_conv_layer_changes(
+        self,
+    ):
+        # Arrange
+        model = AlexNet(in_channels=1)
+        x = torch.randn(2, 1, 64, 64)
+        expected = torch.Size([2, 256, 1, 1])
+
+        # Act
+        actual = model.features(x).shape
+
+        # Assert
+        self.assertEqual(actual, expected)
+
+    def test_when_constructed_then_defaults_to_training_mode(self):
+        # Arrange
+        model = AlexNet()
+
+        # Act
+        actual = model.training
+
+        # Assert
+        self.assertTrue(actual)
 #
 #
 # class TestTo(unittest.TestCase):
