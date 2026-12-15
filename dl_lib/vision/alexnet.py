@@ -39,3 +39,15 @@ class AlexNet(Module):
 
     def parameters(self) -> list[torch.Tensor]:
         return self.features.parameters() + self.classifier.parameters()
+
+    def train(self) -> "AlexNet":
+        super().train()
+        self.features.train()
+        self.classifier.train()
+        return self
+
+    def eval(self) -> "AlexNet":
+        super().eval()
+        self.features.eval()
+        self.classifier.eval()
+        return self
