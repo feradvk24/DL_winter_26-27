@@ -35,4 +35,7 @@ class AlexNet(Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.features(x)
+        return self.classifier(self.features(x))
+
+    def parameters(self) -> list[torch.Tensor]:
+        return self.features.parameters() + self.classifier.parameters()
