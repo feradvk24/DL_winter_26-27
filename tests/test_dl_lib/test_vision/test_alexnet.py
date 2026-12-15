@@ -47,31 +47,31 @@ class TestInit(unittest.TestCase):
 
         # Assert
         self.assertTrue(actual)
-#
-#
-# class TestTo(unittest.TestCase):
-#     def test_when_called_with_cpu_then_every_parameter_stays_on_cpu(self):
-#         # Arrange
-#         model = AlexNet()
-#         expected = torch.device("cpu")
-#
-#         # Act
-#         model.to(expected)
-#
-#         # Assert
-#         for param in model.parameters():
-#             self.assertEqual(param.device, expected)
-#
-#     def test_when_called_then_returns_the_model_itself(self):
-#         # Arrange
-#         model = AlexNet()
-#
-#         # Act
-#         actual = model.to(torch.device("cpu"))
-#
-#         # Assert
-#         self.assertIs(actual, model)
-#
+
+
+class TestTo(unittest.TestCase):
+    def test_when_called_with_cpu_then_every_parameter_stays_on_cpu(self):
+        # Arrange
+        model = AlexNet()
+        expected = torch.device("cpu")
+
+        # Act
+        model.to(expected)
+
+        # Assert
+        for param in model.parameters():
+            self.assertEqual(param.device, expected)
+
+    def test_when_called_then_returns_the_model_itself(self):
+        # Arrange
+        model = AlexNet()
+
+        # Act
+        actual = model.to(torch.device("cpu"))
+
+        # Assert
+        self.assertIs(actual, model)
+
 
 class TestForward(unittest.TestCase):
     def test_when_called_then_output_shape_matches_batch_size_and_num_classes(self):

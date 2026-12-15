@@ -51,3 +51,10 @@ class AlexNet(Module):
         self.features.eval()
         self.classifier.eval()
         return self
+
+    def to(self, device: torch.device | str) -> "AlexNet":
+        for section in (self.features, self.classifier):
+            for layer in section.modules:
+                layer.to(device)
+
+        return self
